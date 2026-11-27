@@ -1,0 +1,8 @@
+Pomiar podczas uruchomienia treningu: docker stats --no-stream lab3-train-1
+
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT   MEM %     NET I/O      BLOCK I/O   PIDS
+b66c80e01279   lab3-train-1   95.24%    53.85MiB / 512MiB   10.52%    976B / 84B   0B / 0B     16
+
+docker inspect:
+MemoryLimit=536870912 NanoCpus=1500000000 Status=running ExitCode=0
+

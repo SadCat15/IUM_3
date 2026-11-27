@@ -1,0 +1,23 @@
+services:
+  train:
+    build: .
+    env_file:
+      - .env.train
+    command: ["sh", "-c", "python -u train.py && python -u evaluate.py && python -u -m http.server 5000 --directory /app/models"]
+    mem_limit: 512m
+    volumes:
+      - ./models:/app/models
+      - ./data:/app/data
+      - ./wyniki.txt:/app/wyniki.txt
+  visualize:
+    image: python:3.12-slim
+    command: ["python", "-u", "/opt/start_visualize.py"]
+    ports:
+      - "127.0.0.1::8080"
+    volumes:
+      - ./logger_config.py:/opt/logger_config.py
+      - ./wyniki.txt:/results/wyniki.txt
+      - ./start_visualize.py:/opt/start_visualize.py
+    depends_on:
+      train:
+        condition: service_started

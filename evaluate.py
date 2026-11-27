@@ -45,8 +45,8 @@ def evaluate():
 
     results = f"Ewaluacja modelu:\n\tAccuracy: {accuracy:.4f}\n\tClassification report:\n{report}"
     results_path.write_text(results, encoding="utf-8")
-    logging.info("Accuracy: %.4f", accuracy)
-    logging.info("Results saved in: %s", results_path)
+    logging.info(f"Accuracy: {accuracy:.4f}")
+    logging.info(f"Results saved in: {results_path}")
 
 
 if __name__ == "__main__":

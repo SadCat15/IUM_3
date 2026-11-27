@@ -30,14 +30,18 @@ def train():
     test_size = float(test_size)
     max_iter = int(max_iter)
 
+    logging.info(f"Loading data from: {data_path}")
     df = load_data(data_path)
     X_train, X_test, y_train, y_test = split_data(df, test_size=test_size, seed=seed)
+    logging.info(f"Data split: {len(X_train)} training samples, {len(X_test)} test samples")
 
     model = Pipeline([
         ("scaler", StandardScaler()),
         ("classifier", LogisticRegression(max_iter=max_iter))
     ])
+    logging.info("Training model...")
     model.fit(X_train, y_train)
+    logging.info("Training completed")
     models_dir = Path(__file__).parent / "models"
     models_dir.mkdir(parents=True, exist_ok=True)
     model_path = models_dir / f"wine_classifier.joblib"

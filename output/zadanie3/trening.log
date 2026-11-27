@@ -1,0 +1,11 @@
+train-1  | 2026-11-20 11:45:23 - INFO - Loading data from: /app/data/wine.csv
+train-1  | 2026-11-20 11:45:23 - INFO - Data split: 142 training samples, 36 test samples
+train-1  | 2026-11-20 11:45:23 - INFO - Training model...
+train-1  | 2026-11-20 11:45:23 - INFO - Training completed
+train-1  | 2026-11-20 11:45:23 - INFO - Model saved: /app/models/wine_classifier.joblib
+train-1  | 2026-11-20 11:45:26 - INFO - Loading model...
+train-1  | 2026-11-20 11:45:26 - INFO - Loading data...
+train-1  | 2026-11-20 11:45:26 - INFO - Accuracy: 1.0000
+train-1  | 2026-11-20 11:45:26 - INFO - Results saved in: /app/wyniki.txt
+train-1 exited with code 0
+Container lab3-train-1 Stopped

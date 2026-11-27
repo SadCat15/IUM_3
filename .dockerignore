@@ -1,0 +1,21 @@
+# Lokalne dane i wytrenowane modele sa montowane jako wolumeny.
+data/
+dataset/
+models/
+
+# Lokalne srodowisko, cache i metadane projektu.
+.venv/
+venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.git/
+.idea/
+
+# Konfiguracja uruchomieniowa i wyniki nie sa czescia obrazu.
+.env
+.env.*
+!.env.example
+wyniki.txt
+output/
+tmp/
