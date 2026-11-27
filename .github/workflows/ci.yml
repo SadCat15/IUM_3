@@ -1,0 +1,21 @@
+name: CI
+on:
+  push:
+    branches: [ main ]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    container:
+      image: ${{ vars.CI_IMAGE }}
+    env:
+      DATA_PATH: dataset/wine.csv
+      SEED: "42"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run pytest
+        run: python -m pytest -q tests
