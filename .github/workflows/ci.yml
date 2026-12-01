@@ -21,6 +21,17 @@ jobs:
           echo '::error::Set the CI_IMAGE repository variable to the Docker Hub image built from this project Dockerfile.'
           exit 1
 
+      - name: Verify API_KEY is available
+        if: github.event_name == 'push'
+        env:
+            API_KEY: ${{ secrets.API_KEY }}
+        run: |
+          if [ -z "$API_KEY" ]; then
+            echo '::error::Set the API_KEY repository secret in GitHub Actions settings.'
+            exit 1
+          fi
+          echo 'API_KEY is configured.'
+
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
