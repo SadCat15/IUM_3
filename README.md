@@ -1,2 +1,2 @@
 ### CI status:
-![CI](https://github.com/<user>/<repo>/actions/workflows/ci.yml/badge.svg) 
+![CI](https://github.com/SadCat15/IUM_3/actions/workflows/ci.yml/badge.svg)
