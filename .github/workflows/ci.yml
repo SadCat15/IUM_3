@@ -2,6 +2,7 @@ name: CI
 on:
   push:
     branches: [ main ]
+  pull_request:
 permissions:
   contents: read
 jobs:
@@ -13,9 +14,15 @@ jobs:
       DATA_PATH: dataset/wine.csv
       SEED: "42"
     steps:
+      - name: Check CI image configuration
+        if: ${{ vars.CI_IMAGE == '' }}
+        run: |
+          echo '::error::Set the CI_IMAGE repository variable to the Docker Hub image built from this project Dockerfile.'
+          exit 1
+
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           persist-credentials: false
       - name: Run pytest
-        run: python -m pytest -q tests
+        run: /usr/local/bin/python -m pytest -q tests
