@@ -5,6 +5,7 @@ models/
 
 # Lokalne srodowisko, cache i metadane projektu.
 .venv/
+.uv-cache/
 venv/
 **/__pycache__/
 *.py[cod]

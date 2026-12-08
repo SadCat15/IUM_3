@@ -1,4 +1,5 @@
 .venv
+.uv-cache/
 .idea
 .env
 __pycache__
