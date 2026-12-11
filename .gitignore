@@ -1,5 +1,6 @@
 .venv
 .uv-cache/
+/model.pkl
 .idea
 .env
 __pycache__

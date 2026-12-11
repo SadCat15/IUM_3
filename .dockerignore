@@ -2,6 +2,7 @@
 data/
 dataset/
 models/
+model.pkl
 
 # Lokalne srodowisko, cache i metadane projektu.
 .venv/

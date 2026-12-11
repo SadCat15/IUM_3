@@ -9,6 +9,8 @@ pipeline {
     }
     environment {
         UV_CACHE_DIR = "${WORKSPACE}/.uv-cache"
+        DATA_PATH = 'dataset/wine.csv'
+        SEED = '42'
     }
     stages {
         stage('Checkout') {
@@ -33,13 +35,24 @@ pipeline {
             }
         }
         stage('Test') {
-            environment {
-                DATA_PATH = 'dataset/wine.csv'
-                SEED = '42'
-            }
             steps {
                 sh 'uv run python -m pytest'
             }
+        }
+        stage('Train') {
+            environment {
+                TEST_SIZE = '0.2'
+                MAX_ITER = '1000'
+                MODEL_PATH = 'model.pkl'
+            }
+            steps {
+                sh 'uv run python train.py'
+            }
+        }
+    }
+    post {
+        success {
+            archiveArtifacts artifacts: 'model.pkl'
         }
     }
 }

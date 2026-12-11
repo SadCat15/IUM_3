@@ -48,9 +48,13 @@ def train():
     logger.info("Training model...")
     model.fit(X_train, y_train)
     logger.info("Training completed")
-    models_dir = Path(__file__).parent / "models"
-    models_dir.mkdir(parents=True, exist_ok=True)
-    model_path = models_dir / "wine_classifier.joblib"
+    output_path = os.getenv("MODEL_PATH")
+    model_path = (
+        Path(output_path)
+        if output_path
+        else Path(__file__).parent / "models" / "wine_classifier.joblib"
+    )
+    model_path.parent.mkdir(parents=True, exist_ok=True)
     joblib.dump(model, model_path)
     logger.info("Model saved: %s", model_path)
 
