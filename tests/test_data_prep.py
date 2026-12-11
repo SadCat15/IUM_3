@@ -38,7 +38,3 @@ def test_wrong_input_load_data():
 def test_no_input_load_data():
     with pytest.raises(TypeError):
         _ = load_data()
-
-
-def test_should_fail():
-    assert len(load_data(DATA_PATH)) == 0
