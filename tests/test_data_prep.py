@@ -1,7 +1,10 @@
-import pytest
 import os
-from data_prep import split_data, load_data
+import sys
+
+import pytest
 from dotenv import load_dotenv
+
+from data_prep import load_data, split_data
 
 load_dotenv()
 SEED = os.getenv("SEED", "not found SEED")
@@ -10,7 +13,7 @@ DATA_PATH = os.getenv("DATA_PATH", "not found DATA_PATH")
 for var in {SEED, DATA_PATH}:
     if "not found" in var:
         print(f"ERROR: ENV variables not loaded! EXIT with code 1 {var}")
-        exit(1)
+        sys.exit(1)
 
 SEED = int(SEED)
 

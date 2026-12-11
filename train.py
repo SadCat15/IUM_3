@@ -1,17 +1,19 @@
+import logging
+import os
+import sys
 from pathlib import Path
 
 import joblib
-import logging
-import os
 from dotenv import load_dotenv
+from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
-from sklearn.linear_model import LogisticRegression
 
 from data_prep import load_data, split_data
 from logger_config import logger_config
 
 logger_config()
+logger = logging.getLogger(__name__)
 
 
 def train():
@@ -24,29 +26,33 @@ def train():
     for var in {data_path, seed, test_size, max_iter}:
         if "not found" in var:
             print(f"ERROR: ENV variables not loaded! EXIT with code 1 {var}")
-            exit(1)
+            sys.exit(1)
 
     seed = int(seed)
     test_size = float(test_size)
     max_iter = int(max_iter)
 
-    logging.info(f"Loading data from: {data_path}")
+    logger.info("Loading data from: %s", data_path)
     df = load_data(data_path)
-    X_train, X_test, y_train, y_test = split_data(df, test_size=test_size, seed=seed)
-    logging.info(f"Data split: {len(X_train)} training samples, {len(X_test)} test samples")
+    X_train, X_test, y_train, _ = split_data(df, test_size=test_size, seed=seed)
+    logger.info(
+        "Data split: %s training samples, %s test samples", len(X_train), len(X_test)
+    )
 
-    model = Pipeline([
-        ("scaler", StandardScaler()),
-        ("classifier", LogisticRegression(max_iter=max_iter))
-    ])
-    logging.info("Training model...")
+    model = Pipeline(
+        [
+            ("scaler", StandardScaler()),
+            ("classifier", LogisticRegression(max_iter=max_iter)),
+        ]
+    )
+    logger.info("Training model...")
     model.fit(X_train, y_train)
-    logging.info("Training completed")
+    logger.info("Training completed")
     models_dir = Path(__file__).parent / "models"
     models_dir.mkdir(parents=True, exist_ok=True)
-    model_path = models_dir / f"wine_classifier.joblib"
+    model_path = models_dir / "wine_classifier.joblib"
     joblib.dump(model, model_path)
-    logging.info(f"Model saved: {model_path}")
+    logger.info("Model saved: %s", model_path)
 
 
 if __name__ == "__main__":
