@@ -53,9 +53,11 @@ jobs:
       - name: Run pytest
         run: '"$CI_VENV/bin/python" -m pytest -q tests'
 
+      - name: Prepare data
+        run: '"$CI_VENV/bin/python" data_prep.py'
+
       - name: Train model
         env:
-          TEST_SIZE: "0.2"
           MAX_ITER: "1000"
         run: '"$CI_VENV/bin/python" train.py'
 

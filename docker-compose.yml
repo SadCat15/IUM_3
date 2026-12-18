@@ -3,7 +3,7 @@ services:
     build: .
     env_file:
       - .env.train
-    command: ["sh", "-c", "python -u train.py && python -u evaluate.py && python -u -m http.server 5000 --directory /app/models"]
+    command: ["sh", "-c", "python -u data_prep.py && python -u train.py && python -u evaluate.py && exec python -u -m http.server 5000 --directory /app/models"]
     mem_limit: 512m
     volumes:
       - ./models:/app/models

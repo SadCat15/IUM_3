@@ -4,7 +4,7 @@ import sys
 import pytest
 from dotenv import load_dotenv
 
-from data_prep import load_data, split_data
+from data_prep import load_data, prepare_data
 
 load_dotenv()
 SEED = os.getenv("SEED", "not found SEED")
@@ -18,16 +18,30 @@ for var in {SEED, DATA_PATH}:
 SEED = int(SEED)
 
 
-def test_split_sizes():
-    data = load_data(DATA_PATH)
-    _, X_test, _, _ = split_data(data, test_size=0.2, seed=SEED)
-    assert len(X_test) == pytest.approx(len(data) * 0.2, abs=1)
+@pytest.fixture
+def prepared_paths(tmp_path):
+    train_path = tmp_path / "train.csv"
+    test_path = tmp_path / "test.csv"
+    prepare_data(DATA_PATH, train_path, test_path, test_size=0.2, seed=SEED)
+    return train_path, test_path
 
 
-def test_sum_sets_sizes():
+def test_split_sizes(prepared_paths):
+    _, test_path = prepared_paths
     data = load_data(DATA_PATH)
-    X_train, X_test, _, _ = split_data(data, test_size=0.2, seed=SEED)
-    assert len(X_train) + len(X_test) == len(data)
+    test_data = load_data(test_path)
+    assert len(test_data) == pytest.approx(len(data) * 0.2, abs=1)
+    assert test_data.columns.equals(data.columns)
+
+
+def test_sum_sets_sizes(prepared_paths):
+    train_path, test_path = prepared_paths
+    data = load_data(DATA_PATH)
+    train_data = load_data(train_path)
+    test_data = load_data(test_path)
+    assert len(train_data) + len(test_data) == len(data)
+    assert train_data.columns.equals(data.columns)
+    assert train_data.merge(test_data).empty
 
 
 def test_wrong_input_load_data():

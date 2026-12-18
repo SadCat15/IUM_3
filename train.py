@@ -1,6 +1,6 @@
+import argparse
 import logging
 import os
-import sys
 from pathlib import Path
 
 import joblib
@@ -9,40 +9,38 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
-from data_prep import load_data, split_data
+from data_prep import extract_features_and_target, load_data
 from logger_config import logger_config
 
 logger_config()
 logger = logging.getLogger(__name__)
 
 
-def train():
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Train the wine classifier")
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=None,
+        help="Random seed passed to the classifier",
+    )
+    return parser.parse_args()
+
+
+def train(seed_override: int | None = None):
     load_dotenv()
-    data_path = os.getenv("DATA_PATH", "not found DATA_PATH")
-    seed = os.getenv("SEED", "not found SEED")
-    test_size = os.getenv("TEST_SIZE", "not found TEST_SIZE")
-    max_iter = os.getenv("MAX_ITER", "not found MAX_ITER")
-
-    for var in {data_path, seed, test_size, max_iter}:
-        if "not found" in var:
-            print(f"ERROR: ENV variables not loaded! EXIT with code 1 {var}")
-            sys.exit(1)
-
-    seed = int(seed)
-    test_size = float(test_size)
-    max_iter = int(max_iter)
+    data_path = os.getenv("TRAIN_DATA_PATH", "prepared/train.csv")
+    seed = seed_override if seed_override is not None else int(os.getenv("SEED", "42"))
+    max_iter = int(os.getenv("MAX_ITER", "1000"))
 
     logger.info("Loading data from: %s", data_path)
-    df = load_data(data_path)
-    X_train, X_test, y_train, _ = split_data(df, test_size=test_size, seed=seed)
-    logger.info(
-        "Data split: %s training samples, %s test samples", len(X_train), len(X_test)
-    )
+    X_train, y_train = extract_features_and_target(load_data(data_path))
+    logger.info("Training samples: %s", len(X_train))
 
     model = Pipeline(
         [
             ("scaler", StandardScaler()),
-            ("classifier", LogisticRegression(max_iter=max_iter)),
+            ("classifier", LogisticRegression(max_iter=max_iter, random_state=seed)),
         ]
     )
     logger.info("Training model...")
@@ -60,4 +58,5 @@ def train():
 
 
 if __name__ == "__main__":
-    train()
+    cli_args = parse_args()
+    train(seed_override=cli_args.seed)
