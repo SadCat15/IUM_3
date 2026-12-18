@@ -54,7 +54,7 @@ pipeline {
         }
         stage('Evaluate') {
             steps {
-                sh 'uv run python evaluate.py --seed "$SEED" --min-accuracy 1.1'
+                sh 'uv run python evaluate.py --seed "$SEED" --min-accuracy 0.8'
             }
         }
     }
